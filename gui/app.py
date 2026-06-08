@@ -124,7 +124,7 @@ class ClassifierApp:
         confidence_label.pack(pady=(0, 8))
 
         # 概率条形图 (matplotlib)
-        self.fig = Figure(figsize=(5, 1.8), dpi=100)
+        self.fig = Figure(figsize=(5, 2.0), dpi=100)
         self.fig.set_facecolor("#f0f4f8")
         self.ax = self.fig.add_subplot(111)
 
@@ -153,7 +153,7 @@ class ClassifierApp:
         self.ax.set_xlabel("置信度", fontsize=9)
         self.ax.set_title("点击「开始识别」查看结果", fontsize=10, color="#a0aec0")
         self.ax.tick_params(labelsize=8)
-        self.fig.tight_layout(pad=1.5)
+        self.fig.subplots_adjust(left=0.05, right=0.95, top=0.88, bottom=0.18)
         self.canvas.draw()
 
     def _load_model(self):
@@ -260,7 +260,7 @@ class ClassifierApp:
                 fontweight="bold",
             )
 
-        self.fig.tight_layout(pad=1.5)
+        self.fig.subplots_adjust(left=0.05, right=0.95, top=0.88, bottom=0.18)
         self.canvas.draw()
 
 
