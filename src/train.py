@@ -175,7 +175,7 @@ def plot_curves(history: dict, save_path: str = "models/training_curves.png"):
     os.makedirs(os.path.dirname(save_path), exist_ok=True)
     plt.savefig(save_path, dpi=150)
     plt.close()
-    print(f"📈 训练曲线已保存: {save_path}")
+    print(f" 训练曲线已保存: {save_path}")
 
 
 def plot_confusion_matrix(cm, class_names: list, save_path: str = "models/confusion_matrix.png"):
@@ -209,13 +209,13 @@ def plot_confusion_matrix(cm, class_names: list, save_path: str = "models/confus
     os.makedirs(os.path.dirname(save_path), exist_ok=True)
     plt.savefig(save_path, dpi=150)
     plt.close()
-    print(f"📊 混淆矩阵已保存: {save_path}")
+    print(f"混淆矩阵已保存: {save_path}")
 
 
 def train(data_root: str = "data"):
     """完整的训练流程"""
-    print(f"🔧 设备: {DEVICE}")
-    print(f"📦 模型: ResNet-18 (迁移学习)\n")
+    print(f" 设备: {DEVICE}")
+    print(f" 模型: ResNet-18 (迁移学习)\n")
 
     # 1. 加载数据
     train_loader, val_loader, test_loader, class_names = create_dataloaders(data_root)
@@ -248,7 +248,7 @@ def train(data_root: str = "data"):
     patience_counter = 0
 
     print("=" * 60)
-    print("🚀 开始训练")
+    print("开始训练")
     print("=" * 60)
 
     for epoch in range(1, EPOCHS + 1):
@@ -279,24 +279,24 @@ def train(data_root: str = "data"):
             best_val_acc = val_acc
             best_model_wts = copy.deepcopy(model.state_dict())
             patience_counter = 0
-            print(f"  ✅ 新的最佳模型! Val Acc = {val_acc:.4f}")
+            print(f" 新的最佳模型! Val Acc = {val_acc:.4f}")
         else:
             patience_counter += 1
 
         # Early stopping
         if patience_counter >= EARLY_STOPPING_PATIENCE:
-            print(f"\n⏹ Early stopping at epoch {epoch} (patience={EARLY_STOPPING_PATIENCE})")
+            print(f"\n Early stopping at epoch {epoch} (patience={EARLY_STOPPING_PATIENCE})")
             break
 
     # 5. 加载最佳模型
     model.load_state_dict(best_model_wts)
     os.makedirs(os.path.dirname(MODEL_SAVE_PATH), exist_ok=True)
     torch.save(model.state_dict(), MODEL_SAVE_PATH)
-    print(f"\n💾 最佳模型已保存: {MODEL_SAVE_PATH} (Val Acc: {best_val_acc:.4f})")
+    print(f"\n最佳模型已保存: {MODEL_SAVE_PATH} (Val Acc: {best_val_acc:.4f})")
 
     # 6. 测试集最终评估
     print("\n" + "=" * 60)
-    print("📊 测试集最终评估")
+    print(" 测试集最终评估")
     print("=" * 60)
     results = final_evaluate(model, test_loader)
     print(f"  Accuracy : {results['accuracy']:.4f}")
